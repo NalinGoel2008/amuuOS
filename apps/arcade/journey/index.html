@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>1:07 AM — A Journey with Avii</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<main>
+  <img class="frame" src="../../../assets/popup.png" alt="">
+  <section>
+    <canvas width="752" height="348"></canvas>
+    <div id="ui"><p role="status">Loading the trail…</p></div>
+    <div id="tools"><button id="soundButton">SFX</button><button id="pause">Ⅱ</button></div>
+    <div id="load-error" hidden role="alert" style="position:absolute;inset:0;background:#24162d;color:#fff0dc;text-align:center;padding:84px 28px">
+      <h2>The trail couldn’t load</h2>
+      <p id="load-detail"></p>
+      <button id="retry" style="margin-top:18px">try again</button>
+    </div>
+  </section>
+</main>
+<script>
+  // Keep the first loading failure visible even if a later script also fails.
+  (() => {
+    const message = document.getElementById('load-error');
+    document.getElementById('retry').onclick = () => location.reload();
+    addEventListener('error', event => {
+      const script = event.target && event.target.tagName === 'SCRIPT';
+      if (!message.hidden || (!script && !event.filename)) return;
+      const file = (script ? event.target.src : event.filename).split('/').pop().split('?')[0];
+      document.getElementById('load-detail').textContent = script
+        ? 'Couldn’t open ' + file + '. Check that the whole AmuuOS folder was extracted or uploaded.'
+        : file + ' · ' + event.message;
+      message.hidden = false;
+    }, true);
+  })();
+</script>
+<!-- Keep dependencies in order. game.js starts the first frame immediately. -->
+<script src="audio.js"></script>
+<script src="sprite-source.js"></script>
+<script src="postcard.js"></script>
+<script src="cameos.js"></script>
+<script src="scenery.js"></script>
+<script src="game.js?v=7"></script>
+</body>
+</html>
