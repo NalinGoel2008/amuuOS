@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amuu's Little Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../../../config.js" defer></script>
+  <script src="memories.js" defer></script>
+  <script src="sfx.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="window" aria-label="Amuu's Little Universe">
+    <img class="frame" src="../../../assets/popup.png" alt="">
+    <header class="standalone-title">amuu's little universe</header>
+    <div id="scene" class="scene">
+      <canvas id="space" width="752" height="348" tabindex="0" aria-label="Asteroid game. Fly using arrow keys or WASD, or drag to steer. Shoot with Space or hold the pointer. Three lives."></canvas>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-score"><span>ASTEROIDS</span> <strong id="score">00</strong><span> / 30</span></div>
+        <div class="memory-marks" id="memoryMarks" aria-label="Memory progress"></div>
+        <div class="hud-right">
+          <div class="lives" id="lives" aria-label="3 lives remaining">
+            <span class="life-heart" aria-hidden="true">♥</span>
+            <span class="life-heart" aria-hidden="true">♥</span>
+            <span class="life-heart" aria-hidden="true">♥</span>
+          </div>
+          <button type="button" class="sfx-toggle" id="sfxButton" aria-label="Mute sound effects">SFX ON</button>
+          <button type="button" class="pause" id="pauseButton" aria-label="Pause game">Ⅱ</button>
+        </div>
+      </div>
+      <div class="guide" id="guide" hidden>WASD / arrows · SPACE to shoot</div>
+      <section class="overlay start-overlay" id="intro">
+        <div class="start-content">
+          <p class="start-kicker">a journey through your universe</p>
+          <h1>little<span> universe</span></h1>
+          <p class="start-copy">shoot the asteroids, dodge the flames &amp; discover your story.</p>
+          <button class="pixel-button" type="button" id="startButton">launch ♡</button>
+          <p class="controls">WASD / arrows + SPACE · or drag and hold</p>
+        </div>
+      </section>
+      <section class="overlay memory-overlay" id="memory" hidden>
+        <article class="memory-card">
+          <div class="memory-photo"><img id="memoryPhoto" src="assets/memory-03.jpg" alt=""></div>
+          <div class="memory-info">
+            <p class="memory-kicker">memory unlocked <span id="memoryNumber"></span></p>
+            <h2 id="memoryTitle"></h2>
+            <p id="memoryCaption"></p>
+            <button class="pixel-button" type="button" id="continueButton">continue →</button>
+          </div>
+        </article>
+      </section>
+      <section class="overlay pause-overlay" id="paused" hidden>
+        <h2>paused</h2>
+        <button type="button" class="pixel-button" id="resumeButton">resume ♡</button>
+        <button type="button" class="text-button" id="restartButton">restart journey</button>
+      </section>
+      <section class="overlay gameover-overlay" id="gameover" hidden>
+        <h2>oh no, babyamuu!</h2>
+        <p id="gameoverCopy">your ship needs a little repair ♡</p>
+        <button type="button" class="pixel-button" id="retryButton">try again ♡</button>
+        <button type="button" class="text-button" id="freshStartButton">restart from the beginning</button>
+      </section>
+      <section class="final-overlay" id="final" hidden>
+        <div class="final-wash"></div>
+        <div class="reveal" id="reveal"><h2 id="finalText">15 days to go</h2></div>
+        <button type="button" id="replayButton" class="text-button replay">play again ↻</button>
+      </section>
+      <div class="announcement" id="announce" aria-live="polite"></div>
+    </div>
+  </main>
+  <!-- Shared, user-supplied character artwork from Whack-a-Nalin. -->
+  <img hidden id="amuSprite" src="../whack-a-nalin/assets/amu_idle.gif" alt="">
+  <img hidden id="nalinSprite" src="../whack-a-nalin/assets/nalin.png" alt="">
+  <img hidden id="kaboomSprite" src="../whack-a-nalin/assets/kaboom.png" alt="">
+</body>
+</html>

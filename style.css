@@ -1,0 +1,326 @@
+@import url("frame-metrics.css");
+
+@font-face {
+  font-family: VCR;
+  src: url("assets/VCR_OSD_MONO.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --ink: #613a5c;
+  --blue: #428eff;
+  --popup-scale: 1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: #faeae8 url("assets/background.jpeg") center / cover no-repeat fixed;
+  font-family: VCR, monospace;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #3679da; outline-offset: 5px; }
+.desktop {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 84px 20px;
+}
+.os-name {
+  position: absolute;
+  margin: 0;
+  top: 28px;
+  left: 32px;
+  font-size: 30px;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px #fff3f3;
+}
+.os-name span { color: #c06796; }
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 138px));
+  gap: clamp(8px, 4vw, 54px);
+  align-items: start;
+  justify-content: center;
+  width: min(100%, 560px);
+}
+.app-launcher {
+  background: transparent;
+  border: 0;
+  padding: 10px 2px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  min-width: 0;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.app-launcher:hover { background: #fff1f5a6; transform: translateY(-4px); }
+.app-launcher:active { transform: scale(.96); }
+.icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 120px);
+  aspect-ratio: 1;
+}
+.icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.app-label {
+  font-size: clamp(17px, 3vw, 24px);
+  line-height: 1.2;
+  color: #4e304a;
+  text-shadow: 2px 2px #fff5f5, -1px -1px #fff5f5;
+}
+.notification-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff7ff;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 1px 2px #365c9a66;
+}
+[hidden] { display: none !important; }
+
+/* One fixed canvas, exactly like the original game.
+   script.js scales this entire 850 × 520 window to fit the viewport. */
+.popup {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 850px;
+  height: 520px;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink);
+  transform: translate(-50%, -50%) scale(var(--popup-scale));
+  transform-origin: center;
+}
+.popup::backdrop { background: rgba(99, 46, 77, .12); }
+.popup-frame, .game-host, .game-host iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.popup-frame { pointer-events: none; }
+.popup-titlebar {
+  position: absolute;
+  left: 120px;
+  top: 18px;
+  right: 32px;
+  height: 52px;
+  z-index: 2;
+  padding: 0 9px 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(100deg, #dba3e0, #f09cbf);
+}
+.popup-titlebar h2 {
+  margin: 0;
+  font-size: 32px;
+  text-transform: lowercase;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  text-shadow: 1px 1px #ffe1ed;
+}
+.close-button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  background: #f1afd1;
+  border: 2px solid #976082;
+  box-shadow: inset 2px 2px #ffd8e8, inset -2px -2px #d58fb3;
+}
+/* Draw the cross rather than relying on retro-font glyph/baseline metrics. */
+.close-button::before, .close-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 23px;
+  height: 4px;
+  background: currentColor;
+  transform-origin: center;
+}
+.close-button::before { transform: translate(-50%, -50%) rotate(45deg); }
+.close-button::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+.close-button:hover, .back-button:hover { background: #ffe0ee; }
+.popup-toolbar {
+  position: absolute;
+  left: 39px;
+  right: 39px;
+  top: 80px;
+  height: 43px;
+  z-index: 2;
+  background: linear-gradient(90deg, #eda5c7, #efabc8);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+.back-button {
+  height: 35px;
+  font-size: 24px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  padding: 0 8px;
+}
+.popup-content {
+  position: absolute;
+  inset: var(--frame-content-inset);
+  overflow: auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 22px;
+}
+.empty-state {
+  font-size: 27px;
+  margin: 0;
+  text-align: center;
+}
+.item-grid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.item-button {
+  width: 210px;
+  min-height: 206px;
+  padding: 14px;
+  border: 3px solid #ae7594;
+  box-shadow: 4px 4px #e1a8c3, inset 2px 2px #fff;
+  background: #fff5f7ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.item-button:hover { background: #fce1ee; }
+.item-button .icon-wrap { width: 130px; }
+.item-button .app-label { font-size: 22px; text-align: center; }
+.popup.playing .popup-frame,
+.popup.playing .popup-content { visibility: hidden; pointer-events: none; }
+@media (max-width: 520px) {
+  .desktop { padding-inline: 16px; }
+  .os-name { top: 20px; left: 20px; font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Home-only countdown; the screen is an OS desktop, not a dashboard. */
+.desktop-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 6vh, 64px);
+  width: 100%;
+}
+.birthday-countdown {
+  text-align: center;
+  padding: 16px 20px 20px;
+  color: #724363;
+  text-shadow: 2px 2px #fff5f7;
+}
+.countdown-label {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 3.5vw, 29px);
+}
+.countdown-values {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(5px, 1.3vw, 12px);
+}
+.countdown-values > div { display: flex; flex-direction: column; align-items: center; }
+.countdown-values strong, .countdown-values b {
+  font-size: clamp(37px, 7.8vw, 93px);
+  line-height: 1;
+  letter-spacing: -2px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-values span {
+  font-size: clamp(13px, 2vw, 21px);
+  margin-top: 9px;
+}
+.countdown-values b { color: #ba749a; }
+.music-toggle {
+  border: 2px solid #a66c89;
+  background: #ffe5ed;
+  padding: 7px 10px;
+  box-shadow: 2px 2px #dca1bf, inset 1px 1px #fff7fb;
+  font-size: 17px;
+  white-space: nowrap;
+}
+.music-toggle:hover { background: #fff2f7; }
+.desktop-music { position: absolute; right: 30px; top: 27px; }
+.popup-toolbar { justify-content: space-between; }
+.popup-music { background: #f6bad5; font-size: 21px; padding: 4px 9px; }
+.item-button { width: 238px; min-height: 206px; }
+@media (max-width: 520px) {
+  .desktop-music { top: 20px; right: 17px; font-size: 14px; }
+  .birthday-countdown { padding-inline: 2px; }
+  .countdown-values { gap: 4px; }
+  .countdown-values strong, .countdown-values b { letter-spacing: -1px; }
+}
+
+/* Letter reader — the outer 850×520 popup never grows with the letter. */
+.popup.reading .popup-content {
+  display: block;
+  align-content: start;
+  padding: 0;
+  overflow: hidden;
+}
+.letter-paper {
+  width: 100%;
+  height: 100%;
+  padding: 22px 30px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: 23px/1.59 VCR, monospace;
+  text-align: left;
+  color: #492b43;
+  background: #fff9f8d9;
+  scrollbar-width: auto;
+  scrollbar-color: #d98fb8 #fae1ed;
+}
+.letter-paper::-webkit-scrollbar { width: 15px; }
+.letter-paper::-webkit-scrollbar-track { background: #fae1ed; border-left: 2px solid #e6b3ca; }
+.letter-paper::-webkit-scrollbar-thumb { background: #d98fb8; border: 2px solid #b47799; }
+.letter-paper:focus-visible { outline: 2px solid #ce89b1; outline-offset: -2px; }

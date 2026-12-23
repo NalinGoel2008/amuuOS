@@ -1,0 +1,9 @@
+All three original sounds are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Pew: Kenney — Sci-Fi Sounds, laserRetro_000.ogg
+Kaboom: Kenney — Sci-Fi Sounds, explosionCrunch_000.ogg
+Source pack: https://kenney.nl/assets/sci-fi-sounds
+Source mirror with asset-specific license evidence: https://github.com/shoemoney/commander-in-chief/blob/main/ASSETS.md
+
+Whoosh: qubodup — "Whoosh", from Freesound; CC0.
+Source mirror with provenance: https://github.com/Barty-Bart/motion-graphics/blob/main/skills/sound-effects/LICENSES.md
+The original bundled OGG files were converted to mono 24 kHz PCM WAV for broad browser support. No generative audio was used.

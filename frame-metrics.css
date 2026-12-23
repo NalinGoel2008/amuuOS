@@ -1,0 +1,11 @@
+/* Measured from the original 1248 x 1125 popup.png:
+   inner white canvas is x = 74 through 1177 and y = 303 through 1055.
+   Transform its exact edges to the 850 x 520 popup coordinate system.
+   Keep the letter reader and the arcade viewport on the same artwork bounds. */
+:root {
+  --frame-content-top: 140.05px;
+  --frame-content-right: 47.68px;
+  --frame-content-bottom: 31.89px;
+  --frame-content-left: 50.40px;
+  --frame-content-inset: var(--frame-content-top) var(--frame-content-right) var(--frame-content-bottom) var(--frame-content-left);
+}

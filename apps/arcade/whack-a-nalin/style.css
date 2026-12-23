@@ -1,0 +1,407 @@
+@font-face{
+    font-family: VCR;
+    src:url("assets/VCR_OSD_MONO.ttf");
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+    font-family:VCR;
+}
+
+.background{
+
+    position:relative;
+    width:100vw;
+    height:100vh;
+
+}
+
+.bg{
+
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}
+
+.popup{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:850px;
+    height:520px;
+
+}
+
+.popup-image{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+}
+
+.popup-content{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+.left{
+
+    position:absolute;
+
+    left:0;
+
+    top:15%;
+
+    width:45%;
+    height:85%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.sprite{
+
+    height:320px;
+    image-rendering:pixelated;
+    position:absolute;
+
+    left:40%;
+    top:50%;
+
+    transform:translateY(-40%);
+
+}
+
+.right{
+
+    position:absolute;
+
+    right:0;
+
+    top:15%;
+
+    width:55%;
+    height:85%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:50px;
+
+}
+
+.question{
+
+    width:300px;
+
+    text-align:center;
+
+    font-size:42px;
+
+    font-weight: bold;
+
+    line-height:1.4;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:40px;
+
+}
+
+button{
+
+    width:140px;
+    height:60px;
+
+    border:none;
+
+    background:transparent;
+
+    cursor:pointer;
+
+}
+
+button img{
+    width:140px;
+    height:auto;
+    display:block;
+    image-rendering:pixelated;
+}
+
+button:hover img{
+    transform:scale(1.05);
+}
+
+button:active img{
+    transform:scale(0.95);
+}
+
+.topBar{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    width:calc(100% - 40px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.topNalin{
+
+    position: absolute;
+    height:115px;
+    top: 160px;
+    left: 135px;
+}
+
+.score{
+
+    position: absolute;
+    font-size:40px;
+    top: 200px;
+    left: 230px;
+
+}
+
+.gameArea{
+
+    position:absolute;
+
+    top:100px;
+
+    left:25px;
+
+    width:800px;
+    height:390px;
+
+}
+
+.board{
+
+    position:absolute;
+    image-rendering: pixelated;
+    width:80%;
+    height:80%;
+    left: 50%;
+    top: 70%;
+
+    transform: translate(-50%, -70%);
+
+}
+
+#nalin{
+
+    width:67px;
+    height:auto;
+
+    image-rendering:pixelated;
+
+}
+
+#nalinButton{
+
+    position:absolute;
+
+    background:none;
+    border:none;
+
+    cursor:pointer;
+    transform: translate(-9.5%, -24%);
+
+}
+
+#kaboom{
+
+    position:absolute;
+
+    display:none;
+
+    height:70px;
+
+    transform:translate(-9.5%, -24%);
+
+}
+
+.sorryScreen h1{
+
+    font-size:84px;
+    padding-top: 7%;
+    margin:0;
+
+}
+
+.sorryScreen p{
+
+    font-size:28px;
+
+    text-align:center;
+
+}
+
+.sorryScreen button{
+
+    background:none;
+    border:none;
+    cursor:pointer;
+
+    transform: translate(-20%, -25%);
+
+}
+
+.sorryScreen button img{
+
+    width:220px;
+
+    image-rendering:pixelated;
+
+}
+
+.sorryScreen .buttons{
+
+    display:flex;
+
+    gap:150px;
+
+}
+
+.sorryScreen{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:50px;
+
+}
+
+.yayScreen{
+
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:30px;
+
+}
+
+.characters{
+
+    position:relative;
+
+    width:100%;
+    height:250px;
+
+}
+
+.yayAmu{
+
+    position:absolute;
+
+    left:8%;
+
+    bottom: -135px;
+
+    height: 315px;
+    image-rendering:pixelated;
+
+}
+
+.yayNalin{
+
+    position:absolute;
+
+    right:8%;
+
+    bottom: -135px;
+
+    height:315px;
+
+    image-rendering:pixelated;
+
+}
+
+.characters img{
+
+    height: 350px;
+
+    image-rendering:pixelated;
+
+}
+
+.yayText{
+
+    text-align:center;
+    margin-top: -200px;
+    font-size:64px;
+
+}
+
+.yaySub{
+
+    text-align:center;
+
+    font-size:26px;
+
+    line-height:1.5;
+
+}
+
+/* AmuuOS integration: the parent scales its full 850x520 canvas. */
+body.embedded .bg { display: none; }
+body.embedded { background: transparent; }
+body.embedded .popup { transform: translate(-50%, -50%); }
+body:not(.embedded) .popup {
+    transform: translate(-50%, -50%) scale(var(--game-scale, 1));
+}
