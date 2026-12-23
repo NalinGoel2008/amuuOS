@@ -30,7 +30,7 @@ const APPS = [
     id: "arcade",
     title: "Arcade",
     icon: "assets/icons/arcade.png",
-    revision: 4,
+    revision: 9,
     emptyText: "no games yet ♡",
     items: [
       {
@@ -46,6 +46,13 @@ const APPS = [
         icon: "assets/icons/universe.png",
         revision: 3,
         url: "apps/arcade/little-universe/index.html?embedded=1"
+      },
+      {
+        id: "journey",
+        title: "1:07 AM — A Journey with Avii",
+        icon: "assets/icons/journey.png",
+        revision: 5,
+        url: "apps/arcade/journey/index.html?embedded=1&v=107-startup"
       }
     ]
   }
