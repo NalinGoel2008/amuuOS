@@ -63,11 +63,13 @@ function renderDesktop() {
   appGrid.replaceChildren(...buttons);
 }
 function cleanupGame() {
+  const wasAdventure = currentItem?.id === "journey";
   gameHost.replaceChildren(); // unloads the frame and stops its music and timers
   gameHost.hidden = true;
   popup.classList.remove("playing");
   popup.classList.remove("reading");
   currentItem = null;
+  if (wasAdventure) window.dispatchEvent(new CustomEvent("amuuos:adventure", {detail:false}));
 }
 function renderApp(app) {
   cleanupGame();
@@ -124,6 +126,7 @@ function openItem(app, item) {
   frame.allow = "autoplay";
   gameHost.replaceChildren(frame);
   gameHost.hidden = false;
+  if (item.id === "journey") window.dispatchEvent(new CustomEvent("amuuos:adventure", {detail:true}));
   backButton.focus({preventScroll: true});
 }
 function goBack() {

@@ -12,7 +12,7 @@ function tickBirthday() {
 tickBirthday();
 setInterval(tickBirthday, 1000);
 
-// One music element lives in the desktop, never inside the game iframes.
+// The desktop owns the music preference. Five Labours temporarily supplies its own score.
 const globalMusic = document.getElementById("globalMusic");
 const musicToggles = [...document.querySelectorAll(".music-toggle")];
 globalMusic.src = MUSIC_FILE;
@@ -20,8 +20,12 @@ globalMusic.volume = 0.35;
 let optedOut = false;
 try { optedOut = localStorage.getItem("amuuos:music") === "off"; } catch (_) {}
 let attempted = false;
+let adventureActive = false;
+function sendAdventureMusic() {
+  if (adventureActive) document.querySelector("#gameHost iframe")?.contentWindow?.postMessage({type:"amuuos:adventure-music",enabled:!optedOut},"*");
+}
 function refreshMusic() {
-  const playing = !globalMusic.paused && !globalMusic.ended;
+  const playing = adventureActive ? !optedOut : !globalMusic.paused && !globalMusic.ended;
   for (const button of musicToggles) {
     button.textContent = playing ? "♫ music on" : "♫ music off";
     button.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
@@ -33,12 +37,15 @@ function rememberMusic() {
 }
 async function startMusic() {
   attempted = true;
+  if (adventureActive) { sendAdventureMusic(); refreshMusic(); return; }
   try { await globalMusic.play(); } catch (_) {}
+  if (adventureActive) globalMusic.pause();
   refreshMusic();
 }
 for (const button of musicToggles) {
   button.addEventListener("click", () => {
     attempted = true;
+    if (adventureActive) { optedOut = !optedOut; rememberMusic(); sendAdventureMusic(); refreshMusic(); return; }
     if (globalMusic.paused) {
       optedOut = false;
       rememberMusic();
@@ -60,3 +67,16 @@ document.addEventListener("keydown", event => {
       && !event.target.closest(".music-toggle")) startMusic();
 });
 refreshMusic();
+
+window.addEventListener("amuuos:adventure", event => {
+  adventureActive = Boolean(event.detail);
+  if (adventureActive) {
+    globalMusic.pause();
+    sendAdventureMusic();
+  } else if (!optedOut) startMusic();
+  refreshMusic();
+});
+window.addEventListener("message", event => {
+  const frame = document.querySelector("#gameHost iframe");
+  if (adventureActive && frame && event.source === frame.contentWindow && event.data?.type === "amuuos:adventure-ready") sendAdventureMusic();
+});
